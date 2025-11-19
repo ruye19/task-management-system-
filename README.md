@@ -1,6 +1,11 @@
-# InternshipSphere - Project Management System
+# Task Management System
 
 A full-stack project management application built with React (frontend) and Node.js/Express (backend) with PostgreSQL database. This system allows users to manage projects, tasks, issues, and receive notifications.
+
+## 📚 Documentation
+
+- **[Setup and Usage Guide](./SETUP_AND_USAGE.md)** - Complete setup instructions and usage guide
+- **[Demo Video Script](./DEMO_VIDEO_SCRIPT.md)** - Step-by-step script for creating a demo video
 
 ## 🚀 Features
 
@@ -20,16 +25,50 @@ Before you begin, ensure you have the following installed:
 - **PostgreSQL** (v12 or higher)
 - **npm** or **yarn**
 
-## 🛠️ Setup Instructions
+## 🛠️ Quick Start
 
-### 1. Clone the Repository
+For detailed setup instructions, see **[SETUP_AND_USAGE.md](./SETUP_AND_USAGE.md)**
 
-```bash
-git clone <your-repo-url>
-cd internshipSphereTest
-```
+### Quick Setup Steps:
 
-### 2. Backend Setup
+1. **Install Dependencies:**
+   ```bash
+   # Backend
+   cd backend
+   npm install
+   
+   # Frontend (in new terminal)
+   cd frontend
+   npm install
+   ```
+
+2. **Configure Environment:**
+   - Create `.env` file in `backend` directory
+   - Add database credentials and JWT_SECRET
+
+3. **Setup Database:**
+   - Create PostgreSQL database
+   - Run SQL scripts to create tables
+
+4. **Start Servers:**
+   ```bash
+   # Backend
+   cd backend
+   node app.js
+   
+   # Frontend (in new terminal)
+   cd frontend
+   npm run dev
+   ```
+
+5. **Access Application:**
+   - Open browser to `http://localhost:5173`
+
+### Detailed Setup Instructions
+
+See **[SETUP_AND_USAGE.md](./SETUP_AND_USAGE.md)** for complete setup guide.
+
+### Backend Setup (Detailed)
 
 1. Navigate to the backend directory:
 ```bash
