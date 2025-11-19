@@ -1,0 +1,89 @@
+// This is your Prisma schema file,
+// learn more about it in the docs: https://pris.ly/d/prisma-schema
+
+// Looking for ways to speed up your queries, or scale easily with your serverless or edge functions?
+// Try Prisma Accelerate: https://pris.ly/cli/accelerate-init
+
+generator client {
+  provider = "prisma-client"
+  output   = "../generated/prisma"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model User {
+  id        Int      @id @default(autoincrement())
+  name      String   @db.VarChar(100)
+  email     String   @unique @db.VarChar(100)
+  password  String   @db.VarChar(255)
+  role      String   @default("member") @db.VarChar(50)
+  createdAt DateTime @default(now()) @map("created_at")
+
+  projects      Project[]      @relation("ProjectCreator")
+  assignedTasks Task[]
+  createdIssues Issue[]
+  notifications Notification[]
+
+  @@map("users")
+}
+
+model Project {
+  id          Int      @id @default(autoincrement())
+  name        String   @db.VarChar(100)
+  description String?  @db.Text
+  createdBy   Int      @map("created_by")
+  createdAt   DateTime @default(now()) @map("created_at")
+
+  creator User   @relation("ProjectCreator", fields: [createdBy], references: [id])
+  tasks   Task[]
+  issues  Issue[]
+
+  @@map("projects")
+}
+
+model Task {
+  id          Int      @id @default(autoincrement())
+  title       String   @db.VarChar(100)
+  description String?  @db.Text
+  projectId   Int      @map("project_id")
+  assignedTo  Int?     @map("assigned_to")
+  status      String   @default("todo") @db.VarChar(50)
+  priority    String   @default("normal") @db.VarChar(50)
+  deadline    DateTime? @db.Date
+  createdAt   DateTime @default(now()) @map("created_at")
+
+  project    Project @relation(fields: [projectId], references: [id], onDelete: Cascade)
+  assignee   User?   @relation(fields: [assignedTo], references: [id])
+
+  @@map("tasks")
+}
+
+model Issue {
+  id          Int      @id @default(autoincrement())
+  projectId   Int      @map("project_id")
+  title       String   @db.VarChar(100)
+  description String?  @db.Text
+  createdBy   Int      @map("created_by")
+  status      String   @default("open") @db.VarChar(50)
+  createdAt   DateTime @default(now()) @map("created_at")
+
+  project  Project @relation(fields: [projectId], references: [id], onDelete: Cascade)
+  creator  User    @relation(fields: [createdBy], references: [id])
+
+  @@map("issues")
+}
+
+model Notification {
+  id         Int      @id @default(autoincrement())
+  userId     Int      @map("user_id")
+  message    String   @db.Text
+  readStatus Boolean  @default(false) @map("read_status")
+  createdAt  DateTime @default(now()) @map("created_at")
+
+  user User @relation(fields: [userId], references: [id])
+
+  @@map("notifications")
+}
