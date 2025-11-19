@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import {
   Box,
   TextField,
@@ -21,7 +21,7 @@ const leftImage = 'https://images.unsplash.com/photo-1517841905240-472988babdf9?
 
 const Login = () => {
   const navigate = useNavigate();
-  const { login } = useAuth();
+  const { login, isAuthenticated, loading: authLoading } = useAuth();
   const theme = useTheme();
   const isMobile = useMediaQuery(theme.breakpoints.down('md'));
   const [showPassword, setShowPassword] = useState(false);
@@ -31,6 +31,13 @@ const Login = () => {
   });
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState('');
+
+  // Redirect if already authenticated
+  React.useEffect(() => {
+    if (!authLoading && isAuthenticated) {
+      navigate('/dashboard', { replace: true });
+    }
+  }, [isAuthenticated, authLoading, navigate]);
 
   const handleChange = (e) => {
     const { name, value } = e.target;
@@ -51,9 +58,13 @@ const Login = () => {
       // Redirect to dashboard
       navigate('/dashboard');
     } catch (err) {
-      setError(
-        err.response?.data?.msg || 'Login failed. Please check your credentials.'
-      );
+      console.error('Login error:', err);
+      const errorMessage = err.response?.data?.msg || err.response?.data?.error || 'Login failed. Please check your credentials.';
+      setError(errorMessage);
+      // Log more details in development
+      if (process.env.NODE_ENV === 'development') {
+        console.error('Full error:', err.response?.data);
+      }
     } finally {
       setLoading(false);
     }

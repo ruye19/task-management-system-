@@ -52,7 +52,13 @@ export const AuthProvider = ({ children }) => {
       }
     } catch (error) {
       console.error('Token verification failed:', error);
-      logout();
+      // Only logout if it's a 401 (unauthorized), not other errors
+      if (error.response?.status === 401) {
+        logout();
+      } else {
+        // For other errors (network, etc.), keep user logged in but set loading to false
+        setLoading(false);
+      }
     } finally {
       setLoading(false);
     }
@@ -62,6 +68,7 @@ export const AuthProvider = ({ children }) => {
     localStorage.setItem('token', token);
     localStorage.setItem('user', JSON.stringify(userData));
     setUser(userData);
+    setLoading(false); // Set loading to false after successful login
   };
 
   const logout = () => {

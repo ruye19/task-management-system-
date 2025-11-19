@@ -96,6 +96,7 @@ const login = async (req, res) => {
     // Verify password
     const isMatch = await bcrypt.compare(password, user[0].password);
     if (!isMatch) {
+      console.error(`Password mismatch for user: ${email}`);
       return res.status(StatusCodes.UNAUTHORIZED).json({
         msg: "Invalid email or password",
       });
